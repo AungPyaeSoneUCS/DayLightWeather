@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://daylightweather.vercel.app/"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white"></a>
   <a href="https://github.com/AungPyaeSoneUCS/DayLightWeather"><img alt="Repository" src="https://img.shields.io/badge/GitHub-DayLightWeather-172739?logo=github"></a>
   <img alt="Built with TypeScript" src="https://img.shields.io/badge/TypeScript-Vite_App-3178C6?logo=typescript&logoColor=white">
   <img alt="Data Source" src="https://img.shields.io/badge/API-Open--Meteo-2E7D5B">
@@ -52,12 +53,10 @@ The project includes an animated weather visual (SVG) for a modern look and feel
 
 ## 🚀 Demo
 
-### Live Demo (GitHub Pages)
-After enabling GitHub Pages for this repository (**Settings → Pages → Source: GitHub Actions**), the app will be available at:
+### Live Demo (Vercel)
+- **https://daylightweather.vercel.app/**
 
-- `https://aungpyaesoneucs.github.io/DayLightWeather/`
-
-### Local Demo (Recommended)
+### Local Demo
 Run locally:
 
 ```bash
