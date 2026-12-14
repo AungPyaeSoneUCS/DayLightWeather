@@ -24,6 +24,9 @@ It helps users quickly check current conditions, search cities, use device locat
 - 📍 **Use my location** (browser geolocation)
 - 🌤️ **Current weather + 7-day forecast**
 - 🧭 **Helpful advice** (clothing / rain / wind)
+- 📲 **PWA install support** (installable on supported devices/browsers)
+- 📱 **Responsive design** for mobile, tablet, and desktop
+- 🇲🇲 **Default location:** Yangon, Myanmar
 - ⚡ **Fast static frontend** (no backend required)
 - 🎨 **Animated weather-themed UI/banner** (SVG animation)
 
@@ -89,7 +92,8 @@ npm run dev
 2. Search for a city (e.g., `Yangon`, `London`, `Tokyo`).
 3. Select a city from results to load its forecast.
 4. Or click **Use my location** to get weather for your current position.
-5. View:
+5. On supported browsers/devices, click **Install app** to install the PWA.
+6. View:
    - Current temperature and condition
    - Feels like / wind / rain chance
    - 7-day forecast
@@ -119,7 +123,7 @@ flowchart TD
     A[User opens Daylight Weather] --> B{Choose action}
     B -->|Search city| C[Enter city name]
     B -->|Use my location| D[Browser geolocation permission]
-    B -->|Open default page| E[Load default location: New York]
+    B -->|Open default page| E[Load default location: Yangon, Myanmar]
 
     C --> F[Geocoding API request]
     F --> G[Show matching locations]
@@ -158,7 +162,7 @@ sequenceDiagram
     else Device location
         UI->>UI: navigator.geolocation.getCurrentPosition()
     else Default load
-        UI->>UI: Use New York coordinates
+        UI->>UI: Use Yangon, Myanmar coordinates
     end
 
     UI->>WX: GET /v1/forecast?latitude=...&longitude=...&current=...&daily=...
@@ -229,12 +233,16 @@ DayLightWeather/
 ├─ docs/
 │  ├─ implementation.md            # Implementation notes
 │  └─ weather-banner.svg           # Animated weather banner (SVG)
+├─ public/
+│  ├─ manifest.webmanifest         # PWA manifest
+│  ├─ sw.js                        # Service worker (offline/app-shell caching)
+│  └─ icons/                       # PWA/app icons
 ├─ src/
 │  ├─ api.ts                       # Open-Meteo API calls + validation
 │  ├─ advice.ts                    # Weather advice rules
-│  ├─ main.ts                      # App state, navigation, events
+│  ├─ main.ts                      # App state, navigation, events, PWA install
 │  ├─ view.ts                      # HTML rendering/templates binding
-│  ├─ style.css                    # UI styles
+│  ├─ style.css                    # UI styles (responsive)
 │  ├─ templates/                   # HTML templates
 │  └─ types.ts                     # TypeScript types
 ├─ tests/

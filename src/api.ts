@@ -1,10 +1,10 @@
 import type { Forecast, Location } from "./types";
-export const NEW_YORK: Location = {
-  name: "New York",
-  region: "New York",
-  country: "United States",
-  latitude: 40.7128,
-  longitude: -74.006,
+export const DEFAULT_LOCATION: Location = {
+  name: "Yangon",
+  region: "Yangon",
+  country: "Myanmar",
+  latitude: 16.8409,
+  longitude: 96.1735,
 };
 type RecordValue = Record<string, unknown>;
 function object(value: unknown): RecordValue {
@@ -156,7 +156,7 @@ export async function search(
 export function locationFromQuery(params: URLSearchParams): Location {
   const lat = params.get("lat"),
     lon = params.get("lon");
-  if (lat === null && lon === null) return NEW_YORK;
+  if (lat === null && lon === null) return DEFAULT_LOCATION;
   const latitude = Number(lat),
     longitude = Number(lon);
   if (

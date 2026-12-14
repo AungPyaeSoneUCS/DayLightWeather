@@ -6,7 +6,7 @@ Daylight Weather is a static TypeScript/Vite web app. The browser calls Open-Met
 
 ## Behavior
 
-- **Default location:** New York (same default coordinates used by the app).
+- **Default location:** Yangon, Myanmar (default coordinates used by the app).
 - **City search:** 2–100 characters, up to six results, with region/country labels.
 - **Selected location:** Name and coordinates are stored in the URL (`lat`, `lon`, `name`); coordinates are shown below the heading.
 - **Forecast:** Current conditions, feels-like temperature, wind, rain probability, and a seven-day forecast (°C and km/h).
@@ -15,6 +15,7 @@ Daylight Weather is a static TypeScript/Vite web app. The browser calls Open-Met
 - **Invalid advice inputs:** Forecast remains visible with an "advice unavailable" message.
 - **Invalid coordinates:** Shows an error view rather than falling back silently.
 - **Device location:** Uses browser geolocation with clear permission/error messages and a 10-second timeout.
+- **PWA:** Includes a web manifest, icons, and a service worker for installability and basic same-origin app-shell caching.
 
 Navigation updates content without a full reload. In-flight requests are aborted when superseded; a revision counter prevents late responses from overwriting newer UI state.
 

@@ -1,5 +1,5 @@
 import "./style.css";
-import { forecast, search, locationFromQuery, NEW_YORK } from "./api";
+import { forecast, search, locationFromQuery, DEFAULT_LOCATION } from "./api";
 import { advice } from "./advice";
 import { render } from "./view";
 import type { PageModel } from "./types";
@@ -7,8 +7,15 @@ const main = document.querySelector<HTMLElement>("#main-content")!;
 const status = document.querySelector<HTMLElement>("#location-status")!;
 const input = document.querySelector<HTMLInputElement>("#city")!;
 const locate = document.querySelector<HTMLButtonElement>("#locate")!;
+const installApp = document.querySelector<HTMLButtonElement>("#install-app");
 let controller = new AbortController();
 let revision = 0;
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+}
 async function load() {
   controller.abort();
   controller = new AbortController();
@@ -35,8 +42,8 @@ async function load() {
       const place = locationFromQuery(params);
       model.title = place.name;
       model.subtitle =
-        place === NEW_YORK
-          ? "New York, United States"
+        place === DEFAULT_LOCATION
+          ? "Yangon, Myanmar"
           : `${place.latitude.toFixed(2)}°, ${place.longitude.toFixed(2)}°`;
       model.forecast = await forecast(place, signal);
       const suggestions = advice(model.forecast);
@@ -126,4 +133,39 @@ locate.addEventListener("click", () => {
     { timeout: 10000, maximumAge: 300000, enableHighAccuracy: false },
   );
 });
+
+if (installApp) {
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    installApp.hidden = false;
+  });
+
+  installApp.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } finally {
+      deferredInstallPrompt = null;
+      installApp.hidden = true;
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installApp.hidden = true;
+    status.textContent = "Daylight Weather is installed.";
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    const swUrl = `${import.meta.env.BASE_URL}sw.js`;
+    navigator.serviceWorker.register(swUrl).catch(() => {
+      // Service worker registration failure should not block the app.
+    });
+  });
+}
+
 void load();

@@ -3,7 +3,7 @@ import { advice } from "../src/advice";
 import {
   parseForecast,
   locationFromQuery,
-  NEW_YORK,
+  DEFAULT_LOCATION,
   search,
   forecast,
 } from "../src/api";
@@ -46,8 +46,15 @@ describe("forecast boundary", () => {
       parseForecast({ ...fixture(), daily: { time: [] } }),
     ).toThrow();
   });
-  it("defaults absent coordinates to New York and rejects invalid coordinates", () => {
-    expect(locationFromQuery(new URLSearchParams())).toEqual(NEW_YORK);
+  it("defaults absent coordinates to Yangon and rejects invalid coordinates", () => {
+    expect(locationFromQuery(new URLSearchParams())).toEqual(DEFAULT_LOCATION);
+    expect(DEFAULT_LOCATION).toMatchObject({
+      name: "Yangon",
+      region: "Yangon",
+      country: "Myanmar",
+      latitude: 16.8409,
+      longitude: 96.1735,
+    });
     for (const query of [
       "lat=91&lon=0",
       "lat=x&lon=1",
@@ -67,7 +74,7 @@ describe("forecast boundary", () => {
       .fn()
       .mockResolvedValue({ ok: true, json: async () => fixture() });
     vi.stubGlobal("fetch", fetcher);
-    await forecast(NEW_YORK, new AbortController().signal);
+    await forecast(DEFAULT_LOCATION, new AbortController().signal);
     const url = fetcher.mock.calls[0][0] as URL;
     expect(url.hostname).toBe("api.open-meteo.com");
     expect(url.searchParams.get("forecast_days")).toBe("7");
@@ -164,7 +171,7 @@ describe("browser advice and presentation", () => {
       subtitle: "",
       forecast: null,
       error: null,
-      locations: [{ ...NEW_YORK, name: "<img onerror=alert(1)>" }],
+      locations: [{ ...DEFAULT_LOCATION, name: "<img onerror=alert(1)>" }],
     });
     expect(html).not.toContain("<img");
     expect(html).toContain("&lt;img");
